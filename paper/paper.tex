@@ -1,0 +1,44 @@
+\section{Title}
+\textbf{Land-Release Impact Assessment via Multispectral Change Indicators: Reported Baselines and a Foundation-Model Roadmap for Humanitarian Mine Action in Colombia}
+
+\section{Abstract}
+Humanitarian mine action requires scalable impact assessment, yet workflows still rely on manual geospatial digitization. We reframe an existing UNOPS/UNMAS collaboration as a conference-ready technical artifact: (1) auditable governance-constrained baselines, (2) explicit task/split definitions from reported materials, and (3) a reproducibility-first roadmap to segmentation and geospatial foundation-model adaptation.
+
+\section{Problem Setting and Constraints}
+The source project targets AOIs in Colombia (San Carlos) and uses multispectral imagery to infer three change indicators: buildings, roads, and land cover. A core constraint is governance: imagery is hosted in UNMAS-managed environments and is not intended for unrestricted release.
+
+\section{Reported Baseline Pipeline}
+\textbf{Buildings:} 20\(\times\)20 patch classification with per-band mean/std features and coordinates; labels derived from polygon-overlap thresholding ($\tau=0.02$).\newline
+\textbf{Roads/Land cover:} pixel-level (1\(\times\)1) classifiers with rasterized labels.\newline
+\textbf{Data scope:} five AOIs, eight spectral bands.\newline
+\textbf{Classical models:} logistic regression, CART, random forest, boosted trees.
+
+\section{Key Failure Modes from Existing Reports}
+\begin{itemize}
+  \item Extreme class imbalance for buildings.
+  \item Reflective confounders (cloud edges/water) for roads.
+  \item Cloud occlusion for land cover.
+\end{itemize}
+
+\section{Conference-Ready Upgrades}
+\subsection{Evaluation upgrades}
+Add PR-AUC (especially for highly imbalanced settings), operating-point analysis tied to analyst review budgets, and calibration/error analysis.
+
+\subsection{Modeling upgrades}
+Run segmentation baselines (U-Net, DeepLabv3+, SegFormer) and compare against classical baselines under AOI-heldout splits.
+
+\subsection{Foundation-model adaptation}
+Add geospatial foundation-model transfer (e.g., Prithvi) with transparent fine-tuning protocol and ablations for limited-label regimes.
+
+\section{Reproducibility Checklist (Governance-Compatible)}
+Release code/configs/seeds/split manifests, but avoid sensitive imagery export. Include full preprocessing specs, sampling strategy, software/hardware versions, and deterministic settings where feasible.
+
+\section{Known Gaps to Resolve Before Submission}
+\begin{itemize}
+  \item Roads/land-cover heldout evaluation protocol is under-specified.
+  \item Boosted model identity (``XGBoost'' vs sklearn boosting) needs reconciliation.
+  \item Sensor/platform metadata, acquisition dates, and alignment/resampling details are incomplete.
+\end{itemize}
+
+\section{Positioning Claim}
+The strongest defensible contribution is a governance-constrained, auditable benchmark protocol with hard failure-mode diagnostics and a reproducible upgrade path to deep segmentation and foundation models.
